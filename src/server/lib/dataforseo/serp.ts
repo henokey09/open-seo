@@ -110,6 +110,8 @@ export async function fetchLiveSerp(input: {
         device,
         os: device === "desktop" ? "windows" : "android",
         depth: clampSerpDepth(input.depth ?? SERP_ANALYSIS_DEPTH),
+        // shortcut: no resolve_goto_urls/resolve_poisoned_results here, they push the
+        // live call to ~45s and past the MCP connector timeout; urls may be google.com/goto.
       },
     ],
   );
@@ -183,6 +185,8 @@ export async function fetchRankCheckSerp(input: {
         device: input.device,
         os: input.device === "desktop" ? "windows" : "android",
         depth,
+        resolve_poisoned_results: true,
+        resolve_goto_urls: true,
         ...stopCrawlOnTarget(input.targetDomain),
       },
     ],
@@ -254,6 +258,8 @@ export async function postRankCheckTasks(input: {
       // stopped early. We meter customers on the post-time amount —
       // collection-time metering is a possible future optimization.
       ...stopCrawlOnTarget(input.targetDomain),
+      resolve_poisoned_results: true,
+      resolve_goto_urls: true,
       // Echoed back on the response entry and task_get; used to map a
       // DataForSEO task id back to our keyword without relying on order.
       tag: `${task.keywordId}:${task.device}`,
