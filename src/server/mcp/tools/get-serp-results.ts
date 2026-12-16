@@ -93,11 +93,11 @@ const inputSchema = {
     .number()
     .int()
     .min(10)
-    .max(100)
+    .max(30)
     .multipleOf(10)
     .optional()
     .describe(
-      "How many SERP rows to crawl per keyword — a multiple of 10 from 10 to 100, default 20. Google has no offset, so a deeper crawl re-fetches the top too: each additional 10 adds ~2.5 credits per keyword. Only raise it when you need ranks past the top 20.",
+      "How many SERP rows to crawl per keyword — a multiple of 10 from 10 to 30 (3 pages max), default 20. Google has no offset, so a deeper crawl re-fetches the top too: each additional 10 adds ~2.5 credits per keyword. Only raise it when you need ranks past the top 20.",
     ),
 } as const;
 

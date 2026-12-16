@@ -44,10 +44,12 @@ const inputSchema = {
     .number()
     .int()
     .min(10)
-    .max(100)
+    .max(30)
     .multipleOf(10)
     .optional()
-    .describe("Number of Google results to inspect. Defaults to 40."),
+    .describe(
+      "Number of Google results to inspect (10, 20, or 30; max 3 pages). Defaults to 30.",
+    ),
   scheduleInterval: z
     .enum(["manual", "daily", "weekly", "monthly"])
     .optional()
@@ -68,7 +70,7 @@ export const createRankTrackerTool = {
   config: {
     title: "Create rank tracker",
     description:
-      "Create a rank tracking configuration for a project. Creating an empty tracker uses no credits and starts no check, but daily, weekly, and monthly trackers will spend credits after keywords are added. The domain defaults to the project's domain; market defaults to the project's market; devices default to mobile, search depth to 40, and schedule to manual. Use estimate_rank_tracker_cost before adding keywords to a scheduled tracker or starting a live run. Call get_rank_tracker first to avoid duplicates. For local (city-level) tracking, call search_serp_locations first and pass its locationName verbatim.",
+      "Create a rank tracking configuration for a project. Creating an empty tracker uses no credits and starts no check, but daily, weekly, and monthly trackers will spend credits after keywords are added. The domain defaults to the project's domain; market defaults to the project's market; devices default to mobile, search depth to 30 (max 3 pages), and schedule to manual. Use estimate_rank_tracker_cost before adding keywords to a scheduled tracker or starting a live run. Call get_rank_tracker first to avoid duplicates. For local (city-level) tracking, call search_serp_locations first and pass its locationName verbatim.",
     inputSchema,
     outputSchema: z
       .object({
@@ -100,7 +102,7 @@ export const createRankTrackerTool = {
       languageCode: args.languageCode,
       locationName: args.locationName,
       devices: args.devices ?? "mobile",
-      serpDepth: args.serpDepth ?? 40,
+      serpDepth: args.serpDepth ?? 30,
       scheduleInterval: args.scheduleInterval ?? "manual",
       scheduleTime: args.scheduleTime,
     });

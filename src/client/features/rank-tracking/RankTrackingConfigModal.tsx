@@ -16,7 +16,12 @@ import {
 import { Field, FieldLabel } from "@/client/components/ui/field";
 import type { RankTrackingConfig } from "@/types/schemas/rank-tracking";
 import { domainField, normalizeDomain } from "@/types/schemas/domain";
-import { pagesToDepth, estimateRankCheckCredits } from "@/shared/rank-tracking";
+import {
+  DEFAULT_RANK_TRACKING_DEPTH,
+  MAX_RANK_TRACKING_DEPTH,
+  pagesToDepth,
+  estimateRankCheckCredits,
+} from "@/shared/rank-tracking";
 import { getLanguageCode } from "@/client/features/keywords/locations";
 import {
   SERP_LANGUAGE_OPTIONS,
@@ -65,7 +70,7 @@ const DEVICE_ITEMS: { value: SaveConfigInput["devices"]; label: string }[] = [
   { value: "mobile", label: "Mobile only" },
 ];
 
-const DEPTH_ITEMS = Array.from({ length: 10 }, (_, i) => i + 1).map(
+const DEPTH_ITEMS = Array.from({ length: 3 }, (_, i) => i + 1).map(
   (pages) => ({
     value: pagesToDepth(pages),
     label: `${pages} ${pages === 1 ? "page" : "pages"} (top ${pages * 10} results)`,
@@ -187,7 +192,10 @@ function RankTrackingConfigModalContent({
         ? new Date(existingConfig.nextCheckAt)
         : randomScheduleDate(),
     ),
-    serpDepth: existingConfig?.serpDepth ?? 40,
+    serpDepth: Math.min(
+      existingConfig?.serpDepth ?? DEFAULT_RANK_TRACKING_DEPTH,
+      MAX_RANK_TRACKING_DEPTH,
+    ),
   }));
 
   const form = useAppForm({
@@ -350,7 +358,7 @@ function RankTrackingConfigModalContent({
                   <field.SelectField
                     label="Search Depth"
                     items={DEPTH_ITEMS}
-                    description="10 pages is ~8x more expensive than 1 page"
+                    description="3 pages is ~2.5x more expensive than 1 page"
                   />
                 )}
               </form.AppField>

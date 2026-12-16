@@ -59,12 +59,19 @@ export const rankCheckCostApprovalError = (
 // Cost estimation
 // ---------------------------------------------------------------------------
 
+/** Maximum Google Organic SERP depth DataForSEO can return (3 pages = 30 results). */
+export const MAX_RANK_TRACKING_DEPTH = 30;
+
+/** Default SERP depth for new rank tracking configs. */
+export const DEFAULT_RANK_TRACKING_DEPTH = 30;
+
 /** DataForSEO cost for a single SERP request at the given depth. */
 export function costPerSerpAtDepth(
   depth: number,
   method: RankCheckMethod,
 ): number {
-  const pages = depth / 10;
+  const effectiveDepth = Math.min(MAX_RANK_TRACKING_DEPTH, Math.max(10, depth));
+  const pages = effectiveDepth / 10;
   return method === "queued"
     ? QUEUED_BASE_PAGE_COST_USD + (pages - 1) * QUEUED_EXTRA_PAGE_COST_USD
     : LIVE_BASE_PAGE_COST_USD + (pages - 1) * LIVE_EXTRA_PAGE_COST_USD;
