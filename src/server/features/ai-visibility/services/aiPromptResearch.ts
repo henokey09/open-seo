@@ -27,9 +27,9 @@ const RESEARCH_TTL_SECONDS = 24 * 60 * 60;
 /** Research filtered without the SERP is weaker; buy the full set again soon. */
 const RESEARCH_WITHOUT_SERP_TTL_SECONDS = 60 * 60;
 const RESEARCH_LIMIT = 100;
-// Results for niche keywords shift between calls; use the maximum 3 pages (30)
-// that Google Organic SERP endpoints return without login.
-const RESEARCH_SERP_DEPTH = 30;
+// Results for niche keywords shift between calls; at 20 the on-topic sites
+// left after generic ones could swing from a dozen to none. 50 holds steady.
+const RESEARCH_SERP_DEPTH = 50;
 // Sites that rank and get cited for almost any topic say nothing about which
 // meaning of a keyword a prompt is about.
 const GENERIC_DOMAINS = new Set([

@@ -7,12 +7,11 @@ const SERP_PAGE_SIZE = 10;
 /** Depth every SERP panel opens at — two pages of results, ~5 credits. */
 const SERP_INITIAL_DEPTH = 20;
 /**
- * Depth we buy when a user pages past what's loaded (3 pages, Google Organic's
- * max). Google has no offset, so this re-crawls the top of the SERP: the deeper
- * snapshot replaces the shallow one instead of extending it, and costs ~2.5
- * more credits.
+ * Depth we buy when a user pages past what's loaded. Google has no offset, so
+ * this re-crawls the top of the SERP: the deeper snapshot replaces the shallow
+ * one instead of extending it, and costs ~20 more credits.
  */
-const SERP_DEEP_DEPTH = 30;
+const SERP_DEEP_DEPTH = 100;
 
 export function useKeywordSerpAnalysis(
   projectId: string,
@@ -21,7 +20,7 @@ export function useKeywordSerpAnalysis(
 ) {
   const [serpKeyword, setSerpKeywordState] = useState<string | null>(null);
   const [serpPage, setSerpPageState] = useState(0);
-  const [requestedDepth, setRequestedDepth] = useState<20 | 30>(
+  const [requestedDepth, setRequestedDepth] = useState<20 | 100>(
     SERP_INITIAL_DEPTH,
   );
 
@@ -86,9 +85,9 @@ export function useKeywordSerpAnalysis(
   const deepFetchFailed =
     serpQuery.isError && requestedDepth === SERP_DEEP_DEPTH;
 
-  // Retrying a failed deep crawl re-buys the call that just timed out. Drop
-  // back to the shallow snapshot instead: it's still cached, so the user gets
-  // their results back for free and can ask for 30 again.
+  // Retrying a failed deep crawl re-buys the expensive call that just timed
+  // out. Drop back to the shallow snapshot instead: it's still cached, so the
+  // user gets their results back for free and can ask for 100 again.
   const retrySerp = useCallback(() => {
     if (requestedDepth === SERP_DEEP_DEPTH) {
       setRequestedDepth(SERP_INITIAL_DEPTH);
@@ -114,7 +113,7 @@ export function useKeywordSerpAnalysis(
 
   const setSerpPage = useCallback(
     (nextPage: number) => {
-      // Paging forward past the loaded results buys the full 30-deep snapshot;
+      // Paging forward past the loaded results buys the full 100-deep snapshot;
       // the user lands on the requested page once it arrives.
       if (
         nextPage > visiblePage &&

@@ -56,7 +56,7 @@ const baseInput = {
   locationCode: 2840,
   languageCode: "es",
   devices: "desktop" as const,
-  serpDepth: 30,
+  serpDepth: 40,
   scheduleInterval: "daily" as const,
 };
 
@@ -88,7 +88,7 @@ describe("RankTrackingService.createConfig", () => {
       ...archivedConfig,
       languageCode: "es",
       devices: "desktop",
-      serpDepth: 30,
+      serpDepth: 40,
       scheduleInterval: "daily",
       isActive: true,
       lastSkipReason: null,
@@ -111,7 +111,7 @@ describe("RankTrackingService.createConfig", () => {
         isActive: true,
         languageCode: "es",
         devices: "desktop",
-        serpDepth: 30,
+        serpDepth: 40,
         scheduleInterval: "daily",
         lastSkipReason: null,
       }),
@@ -198,7 +198,7 @@ describe("RankTrackingService.createConfig", () => {
         projectId: "project_1",
         projectMarket: { locationCode: 2704, languageCode: "vi" },
         domain: "acme.com",
-        serpDepth: 30,
+        serpDepth: 40,
         ...overrides,
       });
 

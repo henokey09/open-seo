@@ -217,10 +217,9 @@ export const serpAnalysisSchema = z.object({
   // Same area as the research it belongs to, for a local SERP.
   locationName: z.string().trim().min(1).max(200).optional(),
   // Only the two depths the app offers: the default top-20 snapshot, and the
-  // full 30 (3 pages, Google Organic's max) the SERP panel buys when a user
-  // pages past the loaded results. Each 10 of depth is another crawled Google
-  // page (~2.5 credits).
-  depth: z.union([z.literal(20), z.literal(30)]).default(20),
+  // full 100 the SERP panel buys when a user pages past the loaded results.
+  // Each 10 of depth is another crawled Google page (~2.5 credits).
+  depth: z.union([z.literal(20), z.literal(100)]).default(20),
 });
 
 /* ------------------------------------------------------------------ */

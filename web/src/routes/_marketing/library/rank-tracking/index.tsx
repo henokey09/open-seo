@@ -33,7 +33,7 @@ const faqs = [
   {
     question: "How much does rank tracking cost in OpenSEO?",
     answer:
-      "It depends on keywords, devices, depth, and schedule, and the app shows the estimate before anything runs. As a reference point, 100 keywords on mobile, checking the top 30 results weekly, comes to under a dollar a month in credits. Rank checks on the hosted app need the $10/month plan, which includes $10 of credits; self-hosted deployments pay their data provider directly.",
+      "It depends on keywords, devices, depth, and schedule, and the app shows the estimate before anything runs. As a reference point, 100 keywords on mobile, checking the top 40 results weekly, comes to about a dollar a month in credits. Rank checks on the hosted app need the $10/month plan, which includes $10 of credits; self-hosted deployments pay their data provider directly.",
   },
   {
     question: "Can I track local rankings for a specific city?",
@@ -180,7 +180,7 @@ function RankTrackingLibraryPage() {
           every live run. Scheduled checks go through a queue that is much
           cheaper per keyword than a one-off live check. The keyword count,
           devices, depth, and schedule multiply, so 100 keywords on mobile at
-          depth 30, weekly, is under a dollar a month; both devices doubles it
+          depth 40, weekly, is about a dollar a month; both devices doubles it
           and daily checks multiply it by about seven.
         </p>
         <p className="mt-3 max-w-2xl text-sm leading-6 text-[var(--color-brand-muted)]">

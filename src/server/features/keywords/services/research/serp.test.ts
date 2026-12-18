@@ -85,7 +85,7 @@ describe("getSerpAnalysis cache depth", () => {
     });
 
     const result = await getSerpAnalysis(
-      { ...input, depth: 30 },
+      { ...input, depth: 100 },
       billingCustomer,
     );
 
@@ -95,8 +95,8 @@ describe("getSerpAnalysis cache depth", () => {
     expect(mocks.setCached).not.toHaveBeenCalled();
   });
 
-  it("serves a depth-30 snapshot for a depth-20 request", async () => {
-    mocks.getCached.mockResolvedValue(cachedSnapshot(30));
+  it("serves a depth-100 snapshot for a depth-20 request", async () => {
+    mocks.getCached.mockResolvedValue(cachedSnapshot(100));
     const live = mockLiveSerp();
 
     const result = await getSerpAnalysis(
@@ -105,25 +105,25 @@ describe("getSerpAnalysis cache depth", () => {
     );
 
     expect(live).not.toHaveBeenCalled();
-    expect(result.depth).toBe(30);
+    expect(result.depth).toBe(100);
     expect(result.items[0]?.title).toBe("Cached");
   });
 
-  it("refetches live at depth 30 when only a depth-20 snapshot is cached", async () => {
+  it("refetches live at depth 100 when only a depth-20 snapshot is cached", async () => {
     mocks.getCached.mockResolvedValue(cachedSnapshot(20));
     const live = mockLiveSerp();
 
     const result = await getSerpAnalysis(
-      { ...input, depth: 30 },
+      { ...input, depth: 100 },
       billingCustomer,
     );
 
-    expect(live).toHaveBeenCalledWith(expect.objectContaining({ depth: 30 }));
+    expect(live).toHaveBeenCalledWith(expect.objectContaining({ depth: 100 }));
     expect(result.items[0]?.title).toBe("Live");
     // The deeper snapshot replaces the shallow entry under the same key.
     expect(mocks.setCached).toHaveBeenCalledWith(
       "serp:analysis:key",
-      expect.objectContaining({ depth: 30 }),
+      expect.objectContaining({ depth: 100 }),
       expect.any(Number),
     );
   });

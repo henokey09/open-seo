@@ -175,7 +175,7 @@ export function SerpAnalysisCard({
             isLoading={loadingMore}
             // Past the loaded results, "Next" buys a deeper crawl. The button
             // says so rather than spending silently.
-            loadMoreLabel={canLoadMore ? "Load top 30" : undefined}
+            loadMoreLabel={canLoadMore ? "Load top 100" : undefined}
             onPageChange={(nextPage) => onPageChange(nextPage - 1)}
           />
         ) : null

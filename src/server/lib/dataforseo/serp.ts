@@ -26,15 +26,9 @@ import { AppError } from "@/server/lib/errors";
 // replaces the shallow snapshot rather than extending it.
 export const SERP_ANALYSIS_DEPTH = 20;
 
-/**
- * DataForSEO bills SERPs in pages of 10. Since Dec 16, 2026, Google enforces a
- * sign-in gate on page 4, so Google Organic SERP endpoints return at most 3
- * pages (30 results). Clamp to 10-30 so we never over-request or over-estimate.
- */
-export const MAX_SERP_DEPTH = 30;
-
+/** DataForSEO bills SERPs in pages of 10; depth outside 10-100 is rejected. */
 export function clampSerpDepth(depth: number): number {
-  return Math.min(MAX_SERP_DEPTH, Math.max(10, depth));
+  return Math.min(100, Math.max(10, depth));
 }
 
 /**
